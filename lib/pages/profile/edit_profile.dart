@@ -13,7 +13,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _countryCodeController = TextEditingController(text: '+92');
+  final TextEditingController _countryCodeController =
+      TextEditingController(text: '+92');
 
   String _selectedDepartment = 'BS-IT';
   String _selectedRollNo = '60001';
@@ -21,7 +22,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   User? user = FirebaseAuth.instance.currentUser;
 
   final List<String> _departments = ['BS-IT', 'BS-CS', 'BC Math', 'BC English'];
-  final List<String> _rollNumbers = List.generate(20, (index) => (60001 + index).toString());
+  final List<String> _rollNumbers =
+      List.generate(20, (index) => (60001 + index).toString());
 
   @override
   void initState() {
@@ -31,7 +33,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Future<void> _loadUserData() async {
     if (user != null) {
-      DocumentSnapshot userData = await FirebaseFirestore.instance.collection('users').doc(user!.uid).get();
+      DocumentSnapshot userData = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user!.uid)
+          .get();
       if (userData.exists) {
         setState(() {
           _firstNameController.text = userData['first_name'] ?? '';
@@ -48,17 +53,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Future<void> _updateUserProfile() async {
     if (_formKey.currentState!.validate()) {
       try {
-        await FirebaseFirestore.instance.collection('users').doc(user!.uid).update({
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(user!.uid)
+            .update({
           'first_name': _firstNameController.text.trim(),
           'last_name': _lastNameController.text.trim(),
           'department': _selectedDepartment,
           'roll_no': _selectedRollNo,
-          'phone_number': '${_countryCodeController.text.trim()} ${_phoneController.text.trim()}',
+          'phone_number':
+              '${_countryCodeController.text.trim()} ${_phoneController.text.trim()}',
           'email': _emailController.text.trim(),
         });
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Profile updated successfully')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Profile updated successfully')));
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Failed to update profile')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Failed to update profile')));
       }
     }
   }
@@ -68,7 +79,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Profile'),
-        backgroundColor: const Color.fromARGB(255, 105, 240, 217), // Consistent with SignUpScreen
+        backgroundColor: const Color.fromARGB(
+            255, 105, 240, 217), // Consistent with SignUpScreen
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -100,7 +112,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     padding: EdgeInsets.symmetric(vertical: 15),
                   ),
                   onPressed: _updateUserProfile,
-                  child: Text('Update Profile', style: TextStyle(color: Colors.white)),
+                  child: Text('Update Profile',
+                      style: TextStyle(color: Colors.white)),
                 ),
               ),
             ],
@@ -110,7 +123,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildTextField(TextEditingController controller, String label, IconData icon) {
+  Widget _buildTextField(
+      TextEditingController controller, String label, IconData icon) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.grey[200]?.withOpacity(0.8),
@@ -170,7 +184,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ),
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: DropdownButtonFormField<String>(
-        value: _selectedDepartment,
+        initialValue: _selectedDepartment,
         decoration: InputDecoration(
           labelText: 'Department',
           icon: Icon(Icons.business),
@@ -199,7 +213,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ),
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       child: DropdownButtonFormField<String>(
-        value: _selectedRollNo,
+        initialValue: _selectedRollNo,
         decoration: InputDecoration(
           labelText: 'Roll Number',
           icon: Icon(Icons.numbers),
